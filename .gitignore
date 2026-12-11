@@ -1,0 +1,5 @@
+__pycache__/
+runs/
+*.jsonl
+*_status.json
+.env
