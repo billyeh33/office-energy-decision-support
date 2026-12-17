@@ -1,7 +1,7 @@
 # Office building energy decision support: revision code
 
 Code for the experiments in the paper *A Decision Support Framework for Office Building Energy Management Integrating
-Cross-Building Electricity Forecasting and AI Agents*: cross-validated load forecasting, interval calibration, rule-based
+Cross-Building Electricity Forecasting and LLM-Assisted Recommendations*: cross-validated load forecasting, interval calibration, rule-based
 anomaly detection, and the structured two-stage LLM pipeline.
 
 The notebooks of the original study are at
