@@ -6,6 +6,7 @@ pandas==2.3.3
 numpy
 scipy
 scikit-learn
+bert-score==0.3.13
 pyarrow
 matplotlib
 langgraph==1.2.24

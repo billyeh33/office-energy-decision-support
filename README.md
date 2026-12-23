@@ -21,10 +21,14 @@ that repository. The scripts here were written for the revised experiments; the 
 | `forecasting/significance_tests.py` | Diebold-Mariano and Wilcoxon tests | 4.2 |
 | `forecasting/tft_predict_val.py`, `rule1_cqr.py` | Conformal calibration; Rule 1 precision and alert workload | Tables 11, 13, 14 |
 | `forecasting/rule2_min2h.py`, `rule3_sweep.py` | Rule 2 and Rule 3: injection tests, filter, threshold | 4.3.4 |
+| `forecasting/rules_workload.py` | Rule 2 and Rule 3: labelled synthetic set and alert workload | Tables 13, 14 |
 | `forecasting/make_figures.py` | Figures 5-7 | Figures 5-7 |
 | `llm/run_ablation.py` | **LangGraph pipeline** and the configurations G1-G4 | 3.3, 3.4, 4.4.1 |
 | `llm/cases_v2.json` | The 50 cases | 4.4.1 |
 | `llm/build_cases.py`, `add_rule1_cases.py`, `check_cases.py` | Case selection and check against the data | 4.4.1 |
+| `evaluation/config_summary.py` | Unsupported savings figures and tokens per case, G1-G4 | Table 15 |
+| `evaluation/expert_ratings.py` | Expert ratings: means, Wilcoxon tests, weighted kappa, preferences | Tables 15, 16 |
+| `evaluation/bertscore_expert.py` | BERTScore of the rated outputs and its agreement with the ratings | 3.5.3, 4.4.2 |
 
 ## Setup
 
@@ -72,8 +76,19 @@ python forecasting/tft_predict_val.py    --data data/office279 --out runs/kfold
 python forecasting/rule1_cqr.py          --runs runs/kfold --data data/office279
 python forecasting/rule2_min2h.py        --data data/office279 --out runs/kfold/eval/rule2_min2h
 python forecasting/rule3_sweep.py        --data data/office279 --out runs/kfold/eval/rule3_sweep
+python forecasting/rules_workload.py       data/office279 runs/rules23_results.json
 python forecasting/make_figures.py runs/kfold
 ```
+
+## Evaluation of the recommendations
+
+```
+python evaluation/config_summary.py out_gpt4omini.jsonl out_qwen3.jsonl
+python evaluation/expert_ratings.py ratings.csv
+python evaluation/bertscore_expert.py out_gpt4omini.jsonl ratings.csv llm/cases_v2.json llm/fixed_context_C_fixed.txt
+```
+
+The `.jsonl` files are written by `llm/run_ablation.py`. The columns of `ratings.csv` are described in `expert_ratings.py`.
 
 ## Notes
 
@@ -84,7 +99,9 @@ python forecasting/make_figures.py runs/kfold
 - `rule2_min2h.py` and `rule3_sweep.py` draw their own random injections; precision and recall can differ from Table 13 in
   the third decimal, or by up to about 0.01 for Rule 3.
 - In the ten Rule 1 cases the unit conversion was applied twice (see `add_rule1_cases.py` and Section 4.4.1).
-- The expert rating sheets are not included; see the data availability statement of the paper.
+- The synthetic injection test sets, the LLM input-output logs and the expert rating sheets are not included; they are
+  available from the corresponding author upon reasonable request (data availability statement of the paper).
+- The Rule 2 and Rule 3 recalls of Table 12 come from the notebooks of the original study.
 
 ## Data source and license
 
