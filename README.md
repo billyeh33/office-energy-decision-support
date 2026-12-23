@@ -107,5 +107,5 @@ The `.jsonl` files are written by `llm/run_ablation.py`. The columns of `ratings
 
 The data are derived from the [Building Data Genome Project 2](https://github.com/buds-lab/building-data-genome-project-2)
 (Miller et al., 2020, *Scientific Data* 7, 368), licensed under CC BY-SA 4.0. Changes: office buildings selected, electricity
-converted to load intensity, zero and missing readings interpolated, outliers winsorized, weather and calendar variables
+converted to load intensity, zero and missing readings interpolated, weather and calendar variables
 joined. The files in `data/` are shared under the same CC BY-SA 4.0 license.
